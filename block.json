@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "modal-block/modal",
+  "version": "1.0.0",
+  "title": "Modal Button",
+  "category": "widgets",
+  "icon": "button",
+  "description": "A button that opens a modal with content that can process shortcodes and forms.",
+  "supports": {
+    "html": false,
+    "align": true
+  },
+  "attributes": {
+    "buttonText": {
+      "type": "string",
+      "default": "Open Modal"
+    },
+    "buttonColor": {
+      "type": "string",
+      "default": "#0073aa"
+    },
+    "buttonTextColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "modalTitle": {
+      "type": "string",
+      "default": "Modal Title"
+    },
+    "modalContent": {
+      "type": "string",
+      "default": "Add your content or shortcodes here."
+    },
+    "modalWidth": {
+      "type": "string",
+      "default": "600px"
+    },
+    "uniqueId": {
+      "type": "string"
+    }
+  },
+  "textdomain": "modal-block",
+  "editorScript": "file:./build/index.js",
+  "editorStyle": "file:./build/index.css",
+  "style": "file:./build/style-index.css"
+}

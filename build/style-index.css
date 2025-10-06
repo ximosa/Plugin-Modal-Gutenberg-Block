@@ -1,0 +1,142 @@
+/**
+ * Frontend styles for the Modal Block.
+ */
+
+/* Button styles */
+.modal-block-button-container {
+	margin: 20px 0;
+}
+
+.modal-block-button {
+	display: inline-block;
+	padding: 10px 20px;
+	border: none;
+	border-radius: 4px;
+	font-size: 16px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.modal-block-button:hover {
+	opacity: 0.9;
+}
+
+/* Modal styles */
+.modal-block-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.modal-block-modal-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.5);
+	z-index: -1;
+}
+
+.modal-block-modal-content {
+	background-color: #fff;
+	border-radius: 5px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+	width: 100%;
+	max-width: 600px; /* Default, will be overridden by inline style */
+	max-height: 90vh;
+	overflow-y: auto;
+	z-index: 1;
+	position: relative;
+	animation: modalFadeIn 0.3s ease;
+}
+
+.modal-block-modal-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 15px 20px;
+	border-bottom: 1px solid #eee;
+}
+
+.modal-block-modal-title {
+	margin: 0;
+	font-size: 1.5em;
+	font-weight: 600;
+}
+
+.modal-block-close-button {
+	background: none;
+	border: none;
+	font-size: 24px;
+	cursor: pointer;
+	color: #666;
+	padding: 0;
+	line-height: 1;
+}
+
+.modal-block-close-button:hover {
+	color: #333;
+}
+
+.modal-block-modal-body {
+	padding: 20px;
+}
+
+/* Animation */
+@keyframes modalFadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+	.modal-block-modal-content {
+		width: 90%;
+		margin: 0 auto;
+	}
+}
+
+/* Form compatibility styles */
+.modal-block-modal-body form {
+	margin: 0;
+}
+
+.modal-block-modal-body input,
+.modal-block-modal-body textarea,
+.modal-block-modal-body select {
+	max-width: 100%;
+}
+
+/* Ensure proper z-index for form dropdowns and datepickers */
+.modal-block-modal-body .ui-datepicker,
+.modal-block-modal-body .chosen-container-active {
+	z-index: 10000;
+}
+
+/* Fix for Contact Form 7 */
+.modal-block-modal-body .wpcf7-form {
+	overflow: hidden;
+}
+
+/* Fix for Gravity Forms */
+.modal-block-modal-body .gform_wrapper {
+	margin: 0;
+}
+
+/* Fix for WPForms */
+.modal-block-modal-body .wpforms-container {
+	margin: 0;
+}
